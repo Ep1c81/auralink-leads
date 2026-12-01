@@ -10,3 +10,4 @@ export function livePayload(stage:string,reservations:Reservation[],contacts:Con
 export type LiveResult={dry_run:false,sequence_stage:string,dispatched:number,outcome?:'accepted'|'rejected'|'unknown',error?:string,reservation_ids?:string[],ineligible?:number};
 export function liveDispatch(input:{stage:string,sender?:string,send(body:LiveBody):Promise<void>,store:{reserve(stage:string):Promise<Reservation[]>,contacts(phones:string[]):Promise<Contact[]>,markFailed(ids:string[]):Promise<unknown>}}):Promise<LiveResult>;
 export function phone(raw:unknown):string|null;
+export const blocked: ReadonlySet<string>;
