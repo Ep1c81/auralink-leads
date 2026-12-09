@@ -13,29 +13,31 @@ export const TEXT = {
     `¡Hola${name ? ' ' + name : ''}! 👋 Soy el asistente de BizMapShield. Recibimos el registro de *${business}* para la prueba gratis de 14 días.\n\n` +
     `Responda con un número:\n1️⃣ Activar mi prueba gratis\n2️⃣ Tengo una pregunta\n3️⃣ No me interesa`,
   askSchedule:
-    '¡Excelente! 🙌 La instalación es gratis en la GAM y toma unos 10 minutos.\n\n¿Qué día y horario le queda mejor? (Ej.: "martes en la mañana")',
+    '¡Excelente! 🙌 Para la prueba le prestamos tarjetas NFC con código QR y coordinamos la entrega con usted.\n\n¿Qué día y horario le queda mejor? (Ej.: "martes en la mañana")',
   scheduled: (slot) =>
     `¡Listo! ✅ Anotamos su preferencia: *${slot}*.\nAlex le escribe pronto para confirmar la visita. ¡Gracias por confiar en BizMapShield!`,
   askQuestion: 'Con gusto. Escríbame su pregunta (por ejemplo: precios, cómo funciona, si necesita app). 🙂',
   handoff: 'Gracias, le paso su consulta a Alex y él le responde por aquí pronto. 🙌',
   declined: 'Entendido, no le volveremos a escribir. ¡Muchos éxitos con su negocio! 🙏',
-  sale: '¡Excelente! 🎉 Alex le contacta en breve para ayudarle a elegir y activar su plan.',
+  sale: '¡Excelente! 🎉 Alex le contacta en breve para preparar su cotización personalizada.',
   invite:
     `¡Hola! 👋 Gracias por escribir a BizMapShield. Para activar su prueba gratis de 14 días, complete este registro de 30 segundos:\n${SIGNUP_URL}`,
   nextStep: '\n\n¿Activamos su prueba gratis de 14 días? Responda *1* para coordinar.',
 };
 
 export const FAQ = [
+  [['instalacion', 'instalaciones', 'instalan'],
+    'El costo y el plazo de instalación dependen del alcance de su proyecto y se confirman en la cotización. Para la prueba gratis, coordinamos con usted la entrega de las tarjetas prestadas.'],
   [['precio', 'precios', 'cuanto', 'costo', 'cuesta', 'vale', 'plan', 'planes', 'tarifa'],
-    'Planes: Básico ₡19.900 pago único · Pro ₡19.900 inicial + ₡9.900/mes · Premium ₡39.900 inicial + ₡39.900/mes. La prueba de 14 días es gratis y sin compromiso.'],
+    'Nuestras soluciones empiezan desde ₡19.900. El precio final depende de las tarjetas, stands, stickers QR y sucursales que necesite, y se confirma en una cotización personalizada. La prueba de 14 días es gratis y sin obligación de compra.'],
   [['funciona', 'como', 'que es', 'nfc', 'qr', 'tarjeta', 'stand'],
-    'Colocamos un stand o tarjeta NFC con QR. Sus clientes la tocan o escanean y llegan directo a la página de reseñas de su negocio en Google. Cada cliente decide libremente si deja su opinión.'],
+    'Diseñamos un sistema con tarjetas NFC, stands y stickers QR según su negocio. Sus clientes acercan el celular o escanean el QR y llegan directo a la página de reseñas de su negocio en Google. Cada cliente decide libremente si deja su opinión.'],
   [['app', 'aplicacion', 'descargar', 'instalar'],
     'No hace falta instalar ninguna aplicación: el cliente solo acerca el celular o escanea el QR.'],
   [['autentic', 'falsa', 'falsas', 'compran', 'comprar resenas', 'garantiz'],
     'Solo invitamos a clientes reales a opinar de forma voluntaria. No compramos reseñas ni garantizamos 5 estrellas.'],
   [['prueba', 'gratis', '14 dias', 'compromiso'],
-    'La prueba dura 14 días, es gratis, sin compromiso de compra, y la instalación en la GAM no tiene costo.'],
+    'La prueba dura 14 días, es gratis y sin obligación de compra. Le prestamos tarjetas NFC con código QR y, al finalizar, le presentamos una propuesta personalizada. Si no continúa, retiramos las tarjetas; cada una no devuelta o dañada tiene un costo de US$60.'],
 ];
 
 const OPT_OUT = ['salir', 'stop', 'baja', 'no me interesa', 'no gracias', 'no, gracias', 'no molestar'];
