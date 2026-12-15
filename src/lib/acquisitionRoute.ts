@@ -30,7 +30,14 @@ export async function cronRoute(req:Request){if(!authorized(req.headers.get('aut
  * runs the deterministic funnel and returns the reply for Make to send inside the free 24h window.
  * With ACQUISITION_BOT_ENABLED off, no reply is returned but Alex is still alerted about every inbound message. */
 export async function callback(req:Request){if(!authorized(req.headers.get('authorization'),process.env.ACQUISITION_CALLBACK_SECRET))return NextResponse.json({error:'Unauthorized'},{status:401});let event;try{event=eventInput(await req.json())}catch{return NextResponse.json({error:'Invalid event'},{status:400})}if(process.env.ACQUISITION_CALLBACKS_ENABLED!=='true')return NextResponse.json({error:'Callbacks disabled'},{status:503});
-  try{const client=db();const {data:isNew,error}=await client.rpc('acq_event',{p_event:event});if(error)throw error;
+  try{const client=db();
+    if(event.kind==='reply'||event.kind==='optout'){
+      const phone=String(event.phone);
+      const {data:policy,error:policyError}=await client.from('whatsapp_contact_policy').select('business_verified,personal_excluded,consent_at,consent_evidence,revoked_at').eq('phone',phone).maybeSingle();
+      if(policyError)throw policyError;
+      if(!policy||policy.business_verified!==true||policy.personal_excluded!==false||!policy.consent_at||!policy.consent_evidence?.trim()||policy.revoked_at)return NextResponse.json({ok:true,ignored:true});
+    }
+    const {data:isNew,error}=await client.rpc('acq_event',{p_event:event});if(error)throw error;
     if(isNew===false)return NextResponse.json({ok:true,duplicate:true});
     if(event.kind!=='reply'&&event.kind!=='optout')return NextResponse.json({ok:true});
     const phone=String(event.phone);
