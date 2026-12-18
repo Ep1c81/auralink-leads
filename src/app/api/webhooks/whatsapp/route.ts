@@ -2,6 +2,7 @@ import { NextResponse, type NextRequest } from "next/server";
 import { supabase } from "@/lib/supabase";
 import { qualifyAndRecord } from "@/lib/qualification";
 import type { Lead } from "@/lib/types";
+import { checkWhatsAppPostAuth } from "@/lib/whatsappSignature";
 
 interface WhatsAppMessage {
   from: string;
@@ -41,9 +42,23 @@ export async function GET(request: NextRequest) {
 }
 
 export async function POST(request: Request) {
+  // Fail closed before any parsing or database write: Meta signs the raw body.
+  const rawBody = await request.text();
+  const authStatus = checkWhatsAppPostAuth(
+    rawBody,
+    request.headers.get("x-hub-signature-256"),
+    process.env.WHATSAPP_APP_SECRET?.trim()
+  );
+  if (authStatus === 503) {
+    return NextResponse.json({ error: "Endpoint not configured" }, { status: 503 });
+  }
+  if (authStatus === 401) {
+    return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+  }
+
   let payload: WhatsAppWebhookPayload;
   try {
-    payload = await request.json();
+    payload = JSON.parse(rawBody) as WhatsAppWebhookPayload;
   } catch {
     return NextResponse.json({ error: "Invalid JSON body" }, { status: 400 });
   }
